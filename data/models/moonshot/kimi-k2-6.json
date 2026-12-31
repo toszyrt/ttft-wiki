@@ -1,0 +1,21 @@
+{
+  "id": "kimi-k2-6",
+  "provider": "moonshot",
+  "name": "Kimi K2.6",
+  "aliases": [],
+  "category": "model/moonshot",
+  "order": 1,
+  "summary": "月之暗面 256K 上下文主力模型官方人民币价，自动上下文缓存。",
+  "pricing": {
+    "input": 6.5,
+    "cached": 1.1,
+    "output": 27,
+    "note": "月之暗面 256K 上下文主力模型官方人民币价，自动上下文缓存。"
+  },
+  "sources": [
+    {
+      "label": "官方 API 定价页",
+      "url": "https://platform.moonshot.cn/docs/pricing/chat"
+    }
+  ]
+}

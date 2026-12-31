@@ -1,0 +1,21 @@
+{
+  "name": "ttft-wiki",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "compile": "python3 ../compiler/cli.py build",
+    "check": "python3 ../compiler/cli.py check",
+    "test": "node --test ../tests/test_economics.mjs ../tests/test_planner.mjs",
+    "dev": "npm run compile && vitepress dev .",
+    "build": "npm run compile && vitepress build .",
+    "preview": "vitepress preview ."
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3",
+    "vue": "^3.5.13"
+  },
+  "dependencies": {
+    "markdown-it-mathjax3": "^4.3.2",
+    "mermaid": "^13.0.0"
+  }
+}

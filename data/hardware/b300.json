@@ -1,0 +1,142 @@
+{
+  "id": "b300",
+  "name": "B300 SXM6",
+  "aliases": [
+    "B300"
+  ],
+  "category": "hardware/datacenter",
+  "order": 1,
+  "gpu": "B300",
+  "count": 8,
+  "memory": "268 GiB",
+  "summary": "支持原生 NVFP4 与 MXFP4，适合高并发与长上下文推理和跨机 PD 分离。",
+  "source": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+  "groups": [
+    {
+      "title": "基础规格",
+      "items": [
+        [
+          "GPU 架构",
+          "Blackwell Ultra (SM103)"
+        ],
+        [
+          "单卡显存",
+          "268 GiB HBM3e"
+        ],
+        [
+          "单卡显存带宽（理论峰值）",
+          "8.0 TB/s"
+        ],
+        [
+          "整机显存",
+          "2,149 GiB"
+        ],
+        [
+          "单卡 TDP",
+          "1,100 W"
+        ]
+      ]
+    },
+    {
+      "title": "单卡算力（参考 GEMM 吞吐）",
+      "items": [
+        [
+          "FP16 (8192³)",
+          "1,676.00 TFLOPS"
+        ],
+        [
+          "BF16 (8192³)",
+          "1,766.02 TFLOPS"
+        ],
+        [
+          "FP8 (8192³)",
+          "3,458.80 TFLOPS"
+        ],
+        [
+          "NVFP4 (16384³)",
+          "7,317.49 TFLOPS"
+        ],
+        [
+          "MXFP4 (8192³)",
+          "5,140.98 TFLOPS"
+        ],
+        [
+          "INT8 (16384³)",
+          "75.02 TOPS"
+        ],
+        [
+          "TF32 (8192³)",
+          "923.52 TFLOPS"
+        ],
+        [
+          "FP32 (16384³)",
+          "68.81 TFLOPS"
+        ]
+      ]
+    },
+    {
+      "title": "单卡带宽（参考实测）",
+      "items": [
+        [
+          "显存 Triad (2048 MB)",
+          "6.96 TB/s"
+        ],
+        [
+          "显存 Copy (2048 MB)",
+          "6.54 TB/s"
+        ],
+        [
+          "H2D（512 MB 锁页内存）",
+          "48.89 GB/s"
+        ],
+        [
+          "D2H（512 MB 锁页内存）",
+          "57.29 GB/s"
+        ]
+      ]
+    },
+    {
+      "title": "互连与通信",
+      "items": [
+        [
+          "卡间互连",
+          "18 × NVLink 5.0"
+        ],
+        [
+          "单向 P2P 参考带宽",
+          "730.5 GB/s"
+        ],
+        [
+          "8 卡 AllReduce（1 GB 总线带宽）",
+          "713.17 GB/s"
+        ]
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "id": "blackwell",
+      "note": "Blackwell Ultra (SM103) 旗舰计算微架构"
+    }
+  ],
+  "synergies": [
+    {
+      "id": "nvlink",
+      "note": "18 × NVLink 5.0 支撑高带宽 8 卡 EP/TP"
+    },
+    {
+      "id": "rdma",
+      "note": "8 × 800G RoCE 适配跨机 PD 分离与 Mooncake"
+    },
+    {
+      "id": "pd",
+      "note": "大显存与高 FP4 算力适合单机/双机 PD 分离"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "hardware:h20-141",
+      "note": "显存带宽导向的高性价比长上下文替代方案"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "b200",
+  "name": "B200 SXM",
+  "aliases": [
+    "B200",
+    "HGX B200"
+  ],
+  "category": "hardware/datacenter",
+  "order": 2,
+  "gpu": "B200",
+  "count": 8,
+  "memory": "180 GB",
+  "summary": "Blackwell 架构主力数据中心 GPU，配备 180 GB HBM3e 与 8.0 TB/s 带宽，原生支持 NVFP4 与 NVLink 5.0，适合超大参数模型高并发推理对照。",
+  "source": "https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/",
+  "groups": [
+    {
+      "title": "基础规格（官方标称）",
+      "items": [
+        [
+          "GPU 架构",
+          "Blackwell (SM100)"
+        ],
+        [
+          "单卡显存",
+          "180 GB HBM3e"
+        ],
+        [
+          "单卡显存带宽（理论峰值）",
+          "8.0 TB/s"
+        ],
+        [
+          "整机显存",
+          "1,440 GB"
+        ],
+        [
+          "单卡 TDP",
+          "1,000 W"
+        ]
+      ]
+    },
+    {
+      "title": "单卡算力（官方标称稠密）",
+      "items": [
+        [
+          "FP4 Tensor Core",
+          "9,000 TFLOPS（稀疏 18,000）"
+        ],
+        [
+          "FP8 Tensor Core",
+          "4,500 TFLOPS（稀疏 9,000）"
+        ],
+        [
+          "BF16 / FP16",
+          "2,250 TFLOPS"
+        ]
+      ]
+    },
+    {
+      "title": "互连与通信",
+      "items": [
+        [
+          "卡间互连",
+          "NVLink 5.0（1.8 TB/s 双向）"
+        ],
+        [
+          "形态",
+          "8 卡 HGX / DGX SXM6"
+        ]
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "id": "blackwell",
+      "note": "Blackwell (SM100) 数据中心主干微架构"
+    }
+  ],
+  "synergies": [
+    {
+      "id": "fp4",
+      "note": "第 5 代 Tensor Core 原生 NVFP4 稠密 9 PFLOPS"
+    },
+    {
+      "id": "nvlink",
+      "note": "1.8 TB/s 双向 NVLink 5.0 支撑 8 卡大 MoE 专家并行"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "hardware:b300",
+      "note": "Blackwell Ultra 升级版，显存扩至 268 GiB HBM3e"
+    },
+    {
+      "id": "hardware:h200",
+      "note": "上一代 Hopper 大显存版，FP8 生态最成熟"
+    }
+  ]
+}

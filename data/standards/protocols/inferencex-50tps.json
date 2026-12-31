@@ -1,0 +1,23 @@
+{
+  "id": "inferencex-50tps",
+  "name": "InferenceX 50 tok/s/user 交互档",
+  "aliases": ["InferenceMAX 50 tok/s", "50 tok/s/user"],
+  "summary": "固定单用户阅读/生成速度 ≥ 50 tok/s/user（等效 TPOT ≤ 20 ms）的交互式推理验收档位，衡量在保障流畅流式体验前提下的单卡最高有效输出吞吐。",
+  "items": [
+    [
+      "交互约束",
+      "单用户速度 ≥ 50 tok/s/user（TPOT ≤ 20 ms）"
+    ],
+    [
+      "搭配负载",
+      "InferenceX 8K/1K（单轮长输入 + 1K 生成）"
+    ],
+    [
+      "主要对比目标",
+      "Hopper (H200 FP8) vs Blackwell (B200 FP4) 的代际效率与 TCO 拐点"
+    ]
+  ],
+  "source": "https://github.com/SemiAnalysisAI/InferenceX",
+  "category": "plan/standards",
+  "order": 3
+}

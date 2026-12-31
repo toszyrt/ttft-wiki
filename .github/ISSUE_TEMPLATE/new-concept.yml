@@ -1,0 +1,45 @@
+name: 新增 / 完善概念词条与协同图谱
+description: 提议新增推理优化概念词条、补充实战避坑笔记，或补充词条间的协同/依赖关系
+title: "[Concept] "
+labels: ["concept", "wiki"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: 词条名称与常见别名
+      placeholder: 例如：FlashInfer（别名：FlashInfer Attention）
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: 所属一级分类
+      options:
+        - cache-perf（缓存分层、评测与性能剖析）
+        - model-architecture（模型结构、注意力与量化）
+        - serving-scheduling（推理引擎、并行与编译调度）
+        - hardware-interconnect（硬件架构与高速互联）
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 核心定义与实战要点 / 避坑笔记
+      placeholder: 一句话定义 + 关键公式/参数权衡 + 真实线上踩坑建议
+    validations:
+      required: true
+  - type: textarea
+    id: relations
+    attributes:
+      label: 建议关联的协同 / 前置 / 对照词条
+      placeholder: |
+        - requires: hopper, tma
+        - synergies: paged-attention, fp8
+        - alternatives: flash-attention
+  - type: input
+    id: sources
+    attributes:
+      label: 公开参考资料链接（论文 / 官方文档 / GitHub）
+      placeholder: https://arxiv.org/abs/...
+    validations:
+      required: true

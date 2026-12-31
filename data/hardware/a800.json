@@ -1,0 +1,92 @@
+{
+  "id": "a800",
+  "name": "A800 SXM4",
+  "aliases": [
+    "A800",
+    "A800 80GB"
+  ],
+  "category": "hardware/datacenter",
+  "order": 4,
+  "gpu": "A800",
+  "count": 8,
+  "memory": "80 GB",
+  "summary": "NVIDIA Ampere 架构数据中心 80 GB HBM2e 计算卡，具备 2.04 TB/s 显存带宽与 400 GB/s NVLink 3.0 互连，适合中小尺寸模型与 BF16/INT8 稳态推理。",
+  "source": "https://www.nvidia.com/en-us/data-center/a100/",
+  "groups": [
+    {
+      "title": "基础规格",
+      "items": [
+        [
+          "GPU 架构",
+          "Ampere (SM80 (GA100))"
+        ],
+        [
+          "单卡显存",
+          "80 GB HBM2e"
+        ],
+        [
+          "单卡显存带宽",
+          "2.04 TB/s"
+        ],
+        [
+          "整机显存",
+          "640 GB"
+        ],
+        [
+          "单卡 TDP",
+          "400 W"
+        ]
+      ]
+    },
+    {
+      "title": "单卡理论峰值算力（稠密）",
+      "items": [
+        [
+          "BF16 / FP16 Tensor Core",
+          "312 TFLOPS"
+        ],
+        [
+          "TF32 Tensor Core",
+          "156 TFLOPS"
+        ],
+        [
+          "INT8 Tensor Core",
+          "624 TOPS"
+        ],
+        [
+          "FP32",
+          "19.5 TFLOPS"
+        ]
+      ]
+    },
+    {
+      "title": "互连与通信",
+      "items": [
+        [
+          "卡间互连",
+          "NVLink 3.0（400 GB/s 双向）"
+        ],
+        [
+          "主机接口",
+          "PCIe 4.0 x16（64 GB/s）"
+        ]
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "id": "ampere",
+      "note": "Ampere (SM80) 经典数据中心计算架构"
+    }
+  ],
+  "synergies": [
+    {
+      "id": "bf16-fp16",
+      "note": "主力 BF16/FP16 推理，缺乏原生 FP8 Tensor Core"
+    },
+    {
+      "id": "awq",
+      "note": "旧架构配合 W4A16 权重量化显著释放显存带宽"
+    }
+  ]
+}

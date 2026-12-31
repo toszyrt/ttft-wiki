@@ -1,0 +1,202 @@
+# TTFT.WIKI 多级分类树（支持任意深度子类、子类的子类与跨分类交叉归属）
+# 每个分类节点自身也是图谱中的一等词条（自动生成 /categories/<id>/ 分类聚合页）
+
+# 顶部导航由 taxonomy.yaml 统一声明，经编译器输出至 vp_nav.json 供 VitePress 读取（单一数据源）
+nav:
+  - text: 开源模型
+    link: /models/
+  - text: GPU 机型
+    link: /hardware/
+  - text: 最佳实践
+    link: /plans/
+  - text: 专题指南
+    link: /wiki/
+  - text: 词条百科
+    link: /concepts/
+  - text: 分类树
+    link: /categories/
+
+roots:
+  model:
+    label: 模型
+    title: 开源模型目录
+    route: /models/
+    icon: models
+    color: c-models
+    layout: flat-atlas-3col
+    desc: 开源权重模型与对应团队的架构规格及人民币参考价目
+    children:
+      deepseek: { label: DeepSeek, icon: provider-deepseek, order: 1 }
+      zhipu:    { label: 智谱 GLM,  icon: provider-zhipu,    order: 2 }
+      qwen:     { label: 通义千问,  icon: provider-qwen,     order: 3 }
+      moonshot: { label: 月之暗面,  icon: provider-moonshot, order: 4 }
+      minimax:  { label: MiniMax,  icon: provider-minimax,  order: 5 }
+
+  hardware:
+    label: 机型
+    title: GPU 机型目录
+    route: /hardware/
+    icon: hardware
+    color: c-hardware
+    layout: flat-atlas-3col
+    desc: 主流 NVIDIA 单机物理 GPU 硬件规格与互联拓扑
+    children:
+      datacenter: { label: 数据中心计算卡,     icon: b300,    order: 1 }
+      consumer:   { label: 消费与工作站多卡,   icon: rtx5090, order: 2 }
+
+  plan:
+    label: 最佳实践
+    title: 最佳实践
+    route: /plans/
+    icon: plans
+    color: c-plans
+    desc: 已验证的开源模型自建推理部署方案与评测标准三元组（数据集、测试方法、压测工具版本）
+    children:
+      featured:  { label: 精选最佳实践, icon: plans,     order: 1 }
+      standards: { label: 评测标准,     icon: protocols, order: 2 }
+
+  concept:
+    label: 核心推理词条
+    title: 推理优化词条百科
+    route: /concepts/
+    icon: concepts
+    color: c-concepts
+    layout: flat-atlas-3col
+    desc: 多级分类与交叉归属的大模型推理优化百科词典
+    children:
+      cache-perf:
+        label: 缓存分层、评测与性能剖析
+        icon: kv-cache
+        desc: 评测数据集与口径、性能指标与 ROI、KV 缓存分层与 Profiling 工具
+        order: 1
+        children:
+          eval-metrics:
+            label: 评测标准、指标与经济性
+            icon: ttft-tpot
+            desc: 评测数据集、评测协议、TTFT/TPOT、吞吐量、Goodput 与成本 ROI
+            order: 1
+          kv-caching:
+            label: KV 缓存与分级存储
+            icon: kv-cache
+            desc: KV Cache、前缀复用、HiCache 与 Mooncake 分布式缓存
+            order: 2
+          perf-profiling:
+            label: 性能模型与 Profiling
+            icon: gpu-profiling
+            desc: Roofline、算术强度、Occupancy、访存合并、延迟隐藏、CUDA Stream 与 Nsight/CUPTI
+            order: 3
+
+      model-architecture:
+        label: 模型结构、注意力与量化
+        icon: moe
+        desc: 解码加速、低比特量化、注意力变体、Transformer 主干与长上下文
+        order: 2
+        children:
+          decoding-adapt:
+            label: 解码加速与适配
+            icon: speculative-decoding
+            desc: 投机解码、采样策略、受限解码与 Multi-LoRA
+            order: 1
+          quantization:
+            label: 数值精度与量化
+            icon: fp8
+            desc: 数值精度总览、FP8、FP4、AWQ、GPTQ、SmoothQuant、KV 量化与权重格式
+            order: 2
+          attention:
+            label: 注意力机制
+            icon: mla
+            desc: 注意力机制总览、MLA、GQA / MQA、FlashAttention、稀疏与线性注意力
+            order: 3
+          backbone-context:
+            label: 主干结构与上下文
+            icon: moe
+            desc: Transformer、MoE、上下文窗口、RoPE、Tokenizer、视觉编码器与思考模式
+            order: 4
+
+      serving-scheduling:
+        label: 推理引擎、并行与编译调度
+        icon: parallelism
+        desc: 推理框架、分布式并行、两阶段批处理分页调度与底层算子编译
+        order: 3
+        children:
+          engines-runtime:
+            label: 推理引擎与运行时
+            icon: sglang
+            desc: 推理引擎总览、SGLang、vLLM、TensorRT-LLM、Dynamo 与快照冷启动
+            order: 1
+          parallel-topology:
+            label: 并行与分布式拓扑
+            icon: parallelism
+            desc: TP / DP / EP / CP、PD 分离、多机部署拓扑与推理路由
+            order: 2
+          batching-paging:
+            label: 批处理与分页调度
+            icon: chunked-prefill
+            desc: Prefill / Decode 阶段、Continuous Batching、Chunked Prefill、PagedAttention 与组批
+            order: 3
+          compilers-kernels:
+            label: 算子与编译栈
+            icon: kernel-patch
+            desc: GEMM、CUDA Graph、torch.compile、Triton、CUTLASS、PTX/SASS 与内核补丁
+            order: 4
+
+      hardware-interconnect:
+        label: 硬件架构与高速互联
+        icon: gpu-architecture
+        desc: 卡间与跨机通信互联、存储层级与 GPU / CPU 计算微架构
+        order: 4
+        children:
+          interconnect-comm:
+            label: 互连与集合通信
+            icon: nvlink
+            desc: NVLink、PCIe、RDMA / RoCE、NCCL 与集合通信原语
+            order: 1
+          memory-hierarchy:
+            label: 显存与片上存储
+            icon: h2d
+            desc: HBM、SRAM / 共享内存、TMA 与显存容量规划
+            order: 2
+          compute-arch:
+            label: 芯片与计算架构
+            icon: gpu-architecture
+            desc: GPU 架构、SM / Warp、Tensor Core、CPU 与 CUDA 执行模型
+            order: 3
+
+  doc:
+    label: 专题指南
+    title: 专题指南
+    route: /wiki/
+    icon: research
+    color: c-wiki
+    desc: 社区深度源码研究指南与专题实测分析复盘
+    children:
+      kernel:
+        label: Kernel
+        path: data/docs/kernel/
+        icon: kernel-patch
+        desc: Kernel 实现、GPU 架构、profiling 和微基准
+        order: 1
+      engine:
+        label: Engine
+        path: data/docs/engine/
+        icon: kv-cache
+        desc: 推理引擎、组批、KV cache、投机解码和并行布局
+        order: 2
+      router:
+        label: Router
+        path: data/docs/router/
+        icon: sgl-router
+        desc: 请求分配、负载感知、KV 感知和 Prefill / Decode 路由
+        order: 3
+      runtime:
+        label: Runtime
+        path: data/docs/runtime/
+        icon: research
+        desc: 推理服务运行时、容器快照、冷启动与恢复
+        order: 4
+      benchmark:
+        label: 评测复盘
+        path: data/docs/benchmark/
+        icon: benchmark
+        desc: 专题压测分析、PD 分离复盘与路由策略对比报告
+        order: 5

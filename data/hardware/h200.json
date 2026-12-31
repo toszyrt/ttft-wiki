@@ -1,0 +1,94 @@
+{
+  "id": "h200",
+  "name": "H200 SXM",
+  "aliases": [
+    "H200",
+    "HGX H200"
+  ],
+  "category": "hardware/datacenter",
+  "order": 3,
+  "gpu": "H200",
+  "count": 8,
+  "memory": "141 GB",
+  "summary": "Hopper 架构大显存高带宽主力卡，配备 141 GB HBM3e 与 4.8 TB/s 带宽，长上下文解码吞吐显著高于 H100。",
+  "source": "https://www.nvidia.com/en-us/data-center/h200/",
+  "groups": [
+    {
+      "title": "基础规格（官方标称）",
+      "items": [
+        [
+          "GPU 架构",
+          "Hopper (SM90)"
+        ],
+        [
+          "单卡显存",
+          "141 GB HBM3e"
+        ],
+        [
+          "单卡显存带宽（理论峰值）",
+          "4.8 TB/s"
+        ],
+        [
+          "整机显存",
+          "1,128 GB"
+        ],
+        [
+          "单卡 TDP",
+          "700 W"
+        ]
+      ]
+    },
+    {
+      "title": "单卡算力（官方标称稠密）",
+      "items": [
+        [
+          "FP8 Tensor Core",
+          "1,979 TFLOPS（稀疏 3,958）"
+        ],
+        [
+          "BF16 / FP16",
+          "989 TFLOPS"
+        ]
+      ]
+    },
+    {
+      "title": "互连与通信",
+      "items": [
+        [
+          "卡间互连",
+          "NVLink 4.0（900 GB/s 双向）"
+        ],
+        [
+          "形态",
+          "8 卡 HGX / DGX SXM5"
+        ]
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "id": "hopper",
+      "note": "Hopper (SM90) 架构升级 HBM3e 显存栈"
+    }
+  ],
+  "synergies": [
+    {
+      "id": "fp8",
+      "note": "配合 141 GB HBM3e，单机 8 卡即可承载 671B FP8 MoE"
+    },
+    {
+      "id": "flash-attention",
+      "note": "FlashAttention-3 + TMA 充分吃满 SM90 异步流水线"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "hardware:h100",
+      "note": "同计算核心，80 GB HBM3 显存与 3.35 TB/s 带宽"
+    },
+    {
+      "id": "hardware:h20-141",
+      "note": "同为 141 GB HBM3e 与 4.8 TB/s 带宽，但算力档位不同"
+    }
+  ]
+}

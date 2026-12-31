@@ -1,0 +1,92 @@
+{
+  "id": "rtx4090",
+  "name": "RTX 4090",
+  "aliases": [
+    "4090",
+    "RTX 4090 24G"
+  ],
+  "category": "hardware/consumer",
+  "order": 2,
+  "gpu": "RTX 4090",
+  "count": 8,
+  "memory": "24 GB",
+  "summary": "NVIDIA Ada Lovelace 架构旗舰消费级显卡，支持 FP8 Tensor Core 与 1,008 GB/s GDDR6X 带宽，适合低成本小模型推理、开发验证与 AWQ/INT4 量化部署。",
+  "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/",
+  "groups": [
+    {
+      "title": "基础规格",
+      "items": [
+        [
+          "GPU 架构",
+          "Ada Lovelace (SM89 (AD102))"
+        ],
+        [
+          "单卡显存",
+          "24 GB GDDR6X"
+        ],
+        [
+          "单卡显存带宽",
+          "1,008 GB/s"
+        ],
+        [
+          "整机显存",
+          "192 GB"
+        ],
+        [
+          "单卡 TDP",
+          "450 W"
+        ]
+      ]
+    },
+    {
+      "title": "单卡理论峰值算力（稠密）",
+      "items": [
+        [
+          "FP8 Tensor Core",
+          "660.6 TFLOPS"
+        ],
+        [
+          "FP16 / BF16 Tensor Core",
+          "330.3 TFLOPS"
+        ],
+        [
+          "INT8 Tensor Core",
+          "660.6 TOPS"
+        ],
+        [
+          "FP32",
+          "82.6 TFLOPS"
+        ]
+      ]
+    },
+    {
+      "title": "互连与通信",
+      "items": [
+        [
+          "卡间互连",
+          "无 NVLink（走 PCIe P2P / 主机总线）"
+        ],
+        [
+          "主机接口",
+          "PCIe 4.0 x16（64 GB/s）"
+        ]
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "id": "ada-lovelace",
+      "note": "Ada Lovelace (SM89)，具备原生 FP8 Tensor Core"
+    }
+  ],
+  "synergies": [
+    {
+      "id": "awq",
+      "note": "24 GB 单卡显存下 W4A16 量化是部署中等模型主力"
+    },
+    {
+      "id": "fp8",
+      "note": "原生 FP8 算力支持中等 batch 加速"
+    }
+  ]
+}

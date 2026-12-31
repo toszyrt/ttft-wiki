@@ -1,0 +1,28 @@
+{
+  "id": "zhipu",
+  "name": "智谱 AI (GLM)",
+  "region": "国内",
+  "summary": "智谱 AI 开放平台（BigModel），提供 GLM-5 系列 1M 长上下文旗舰与高性价比 Flash 模型，支持上下文缓存与 Coding Plan 订阅套餐。",
+  "aliases": [
+    "智谱",
+    "智谱AI",
+    "Zhipu",
+    "BigModel"
+  ],
+  "source": "https://open.bigmodel.cn/pricing",
+  "billing": [
+    [
+      "计价币种",
+      "人民币"
+    ],
+    [
+      "上下文缓存",
+      "支持缓存命中折扣，存储限时免费"
+    ],
+    [
+      "订阅套餐",
+      "提供 GLM Coding Plan 积分包"
+    ]
+  ],
+  "default_model": "glm-5-3-flash"
+}

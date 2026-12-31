@@ -1,0 +1,21 @@
+{
+  "id": "minimax-m3",
+  "provider": "minimax",
+  "name": "MiniMax-M3",
+  "aliases": [],
+  "category": "model/minimax",
+  "order": 1,
+  "summary": "≤512K 官方价 $0.30 / $0.06 / $1.20（按 6.70 折算）；超 512K 翻倍。",
+  "pricing": {
+    "input": 2.01,
+    "cached": 0.4,
+    "output": 8.04,
+    "note": "≤512K 官方价 $0.30 / $0.06 / $1.20（按 6.70 折算）；超 512K 翻倍。"
+  },
+  "sources": [
+    {
+      "label": "官方 API 定价页",
+      "url": "https://platform.minimaxi.com/document/Price"
+    }
+  ]
+}

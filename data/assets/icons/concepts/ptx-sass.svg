@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <rect x="4" y="4" width="56" height="56" rx="7" fill="#f7f6f2" stroke="#c7cedd" stroke-width="1.6"/>
+  <text x="32" y="29" text-anchor="middle" fill="#3a5ca0" font-family="ui-monospace, monospace" font-size="13.5" font-weight="800">PTX</text>
+  <path d="M16 34h32" stroke="#cfd5e3" stroke-width="1.8"/>
+  <text x="32" y="47" text-anchor="middle" fill="#1c966f" font-family="ui-monospace, monospace" font-size="11.5" font-weight="800">SASS</text>
+</svg>

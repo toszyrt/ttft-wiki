@@ -1,0 +1,38 @@
+{
+  "id": "agentx-900s",
+  "name": "AgentX 官方 900s 全程（迭代调优）",
+  "summary": "使用 AgentX 官方压测脚本（AIPerf）跑满 900s 正式全段，直接采信官方导出 JSON 指标，用于参数调优与 A/B 对照。",
+  "items": [
+    [
+      "压测工具",
+      "AgentX Harness 官方脚本（AIPerf）"
+    ],
+    [
+      "数据集",
+      "AgentX 256K（seed 42）"
+    ],
+    [
+      "正式时长",
+      "900 s（官方最低有效时长）"
+    ],
+    [
+      "统计窗口",
+      "正式压测全段（预热单独算，不做人为切片）"
+    ],
+    [
+      "官方输出源",
+      "profile_export_aiperf.json（要求 submission_valid = true）"
+    ],
+    [
+      "核心指标",
+      "输入 TPS / 缓存命中率 / 输出 TPS / TTFT P95/P99 / TPOT P95/P99"
+    ],
+    [
+      "适用场景",
+      "参数调优、内核/路由 A/B 对照、快速筛选达标候选配置"
+    ]
+  ],
+  "source": "https://github.com/SemiAnalysisAI/agentx-harness/blob/master/docs/tutorials/agentx-mvp.md",
+  "category": "plan/standards",
+  "order": 2
+}

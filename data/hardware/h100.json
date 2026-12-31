@@ -1,0 +1,94 @@
+{
+  "id": "h100",
+  "name": "H100 SXM5",
+  "aliases": [
+    "H100",
+    "HGX H100"
+  ],
+  "category": "hardware/datacenter",
+  "order": 4,
+  "gpu": "H100",
+  "count": 8,
+  "memory": "80 GB",
+  "summary": "Hopper 架构行业经典参照基准，配备 80 GB HBM3 与 3.35 TB/s 带宽，原生支持 FP8 与 TMA 异步流水线（FlashAttention-3 标准目标硬件）。",
+  "source": "https://www.nvidia.com/en-us/data-center/h100/",
+  "groups": [
+    {
+      "title": "基础规格（官方标称）",
+      "items": [
+        [
+          "GPU 架构",
+          "Hopper (SM90)"
+        ],
+        [
+          "单卡显存",
+          "80 GB HBM3"
+        ],
+        [
+          "单卡显存带宽（理论峰值）",
+          "3.35 TB/s"
+        ],
+        [
+          "整机显存",
+          "640 GB"
+        ],
+        [
+          "单卡 TDP",
+          "700 W"
+        ]
+      ]
+    },
+    {
+      "title": "单卡算力（官方标称稠密）",
+      "items": [
+        [
+          "FP8 Tensor Core",
+          "1,979 TFLOPS（稀疏 3,958）"
+        ],
+        [
+          "BF16 / FP16",
+          "989 TFLOPS"
+        ]
+      ]
+    },
+    {
+      "title": "互连与通信",
+      "items": [
+        [
+          "卡间互连",
+          "NVLink 4.0（900 GB/s 双向）"
+        ],
+        [
+          "形态",
+          "8 卡 HGX / DGX SXM5"
+        ]
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "id": "hopper",
+      "note": "Hopper (SM90) 标志性数据中心计算卡"
+    }
+  ],
+  "synergies": [
+    {
+      "id": "fp8",
+      "note": "业界 FP8 推理算子与量化精度基准参照硬件"
+    },
+    {
+      "id": "tma",
+      "note": "首批引入 TMA 异步拷贝与 Warp Specialization"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "hardware:h200",
+      "note": "显存与带宽大幅升级（141 GB / 4.8 TB/s）"
+    },
+    {
+      "id": "hardware:a800",
+      "note": "上一代 Ampere 80 GB 参照机型"
+    }
+  ]
+}

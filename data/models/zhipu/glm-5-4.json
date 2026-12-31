@@ -1,0 +1,21 @@
+{
+  "id": "glm-5-4",
+  "provider": "zhipu",
+  "name": "GLM-5.4 / 5.3",
+  "aliases": [],
+  "category": "model/zhipu",
+  "order": 2,
+  "summary": "智谱开放平台 1M 上下文旗舰官方人民币刊例价，缓存存储限时免费。",
+  "pricing": {
+    "input": 8,
+    "cached": 2,
+    "output": 28,
+    "note": "智谱开放平台 1M 上下文旗舰官方人民币刊例价，缓存存储限时免费。"
+  },
+  "sources": [
+    {
+      "label": "官方 API 定价页",
+      "url": "https://open.bigmodel.cn/pricing"
+    }
+  ]
+}

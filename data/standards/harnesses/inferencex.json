@@ -1,0 +1,24 @@
+{
+  "id": "inferencex",
+  "name": "SemiAnalysis InferenceX",
+  "version": "Apache-2.0",
+  "aliases": ["InferenceX", "InferenceMAX"],
+  "summary": "SemiAnalysis 开源持续推理基准评测框架（Apache-2.0），自动化测试 SGLang、vLLM、TensorRT-LLM 与 Dynamo 在多代 GPU 上的真实帕累托前沿。",
+  "items": [
+    [
+      "开源仓库",
+      "SemiAnalysisAI / InferenceX（Apache-2.0）"
+    ],
+    [
+      "核心能力",
+      "标准化容器配方、多并发扫描、帕累托前沿（tok/s/GPU vs tok/s/user）与 TCO 分析"
+    ],
+    [
+      "覆盖框架",
+      "SGLang / vLLM / TensorRT-LLM / NVIDIA Dynamo"
+    ]
+  ],
+  "source": "https://github.com/SemiAnalysisAI/InferenceX",
+  "category": "plan/standards",
+  "order": 2
+}

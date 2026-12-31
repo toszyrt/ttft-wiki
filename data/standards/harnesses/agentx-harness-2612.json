@@ -1,0 +1,31 @@
+{
+  "id": "agentx-harness-2612",
+  "name": "AgentX Harness (2026-12)",
+  "version": "2026.12-mvp",
+  "aliases": ["AgentX 版本", "AgentX Harness", "agentx-harness"],
+  "summary": "SemiAnalysis 官方 AgentX 压测客户端与指标统计框架（2026-12 MVP 基线版本），定义并发多轮回放调度、TTFT/TPOT 分位采集与有效提交判定逻辑；不同版本间的并发回放与首字计时口径可能存在差异。",
+  "items": [
+    [
+      "工具名称",
+      "SemiAnalysisAI / agentx-harness"
+    ],
+    [
+      "基准版本",
+      "2026.12-mvp（master 分支基线）"
+    ],
+    [
+      "核心职责",
+      "多轮会话到达调度、流式 SSE 首字/逐字计时、缓存命中与分位统计"
+    ],
+    [
+      "版本影响",
+      "不同 harness 版本的并发到达控制、超时重试与客户端队列开销会直接影响实测 TTFT / 吞吐结果，跨方案横向对比必须对齐同一工具版本"
+    ],
+    [
+      "搭配基准",
+      "数据集 AgentX 256K + 测试方法 900s / 3600s"
+    ]
+  ],
+  "source": "https://github.com/SemiAnalysisAI/agentx-harness/blob/master/docs/metrics-reference.md",
+  "category": "plan/standards"
+}

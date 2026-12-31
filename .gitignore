@@ -1,0 +1,13 @@
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.bundle
+web/.venv/
+__pycache__/
+*.py[cod]
+web/site/node_modules/
+web/site/.generated/
+web/site/.vitepress/cache/
+web/site/.vitepress/dist/

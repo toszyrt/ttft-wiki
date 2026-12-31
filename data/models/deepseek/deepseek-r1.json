@@ -1,0 +1,181 @@
+{
+  "id": "deepseek-r1",
+  "provider": "deepseek",
+  "name": "DeepSeek-R1 (671B)",
+  "aliases": [
+    "DeepSeek R1",
+    "DeepSeek-R1-671B",
+    "DeepSeek-V3/R1"
+  ],
+  "category": "model/deepseek",
+  "order": 3,
+  "summary": "61 层开源旗舰推理 MoE 模型（671B 总参 / 37B 激活，前 3 层稠密 + 后 58 层 256+1 专家），采用 MLA 潜变量压缩（kv_lora_rank=512）与原生 FP8 权重，是业界 H200 / B200 推理评测的经典标杆。",
+  "pricing": {
+    "input": 4,
+    "cached": 1,
+    "output": 16,
+    "note": "DeepSeek 官方推理模型（deepseek-reasoner）历史基准人民币价；闲时半价。",
+    "offpeak": 0.5
+  },
+  "sources": [
+    {
+      "label": "HuggingFace 模型配置 (config.json)",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1/blob/main/config.json"
+    },
+    {
+      "label": "DeepSeek-R1 论文 (arXiv:2501.12948)",
+      "url": "https://arxiv.org/abs/2501.12948"
+    },
+    {
+      "label": "官方 API 定价页",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+    }
+  ],
+  "spec": {
+    "family": "DeepSeek",
+    "architecture": "MoE (MLA)",
+    "precision": "FP8 / FP4",
+    "layers": 61,
+    "context": "160K"
+  },
+  "architecture_viz": {
+    "headline": "61 层 MLA + 稀疏 MoE 推理标杆（L1–3 稠密预热 + L4–61 256 路由专家）",
+    "totalParamsB": 671,
+    "activeParamsB": 37,
+    "activeNote": "每 token 激活 8 路由 + 1 共享专家（约 37B）",
+    "weightGiB": 638,
+    "precisionNote": "官方原生 Block-wise FP8（约 685 GB）；Blackwell 可量化至 NVFP4",
+    "totalLayers": 61,
+    "hiddenSize": 7168,
+    "maxContext": 163840,
+    "kvPerTokenKiB": 34.3,
+    "kvNote": "MLA 联合压缩后每层仅缓存 kv_lora_rank(512) + qk_rope(64) = 576 维；FP8 下 61 层合计约 34.3 KiB/token（BF16 约 68.6 KiB/token）",
+    "moe": {
+      "routed": 256,
+      "shared": 1,
+      "topK": 8,
+      "conceptId": "concept:moe"
+    },
+    "layerLegend": [
+      {
+        "key": "dense",
+        "label": "稠密预热层 (L1–3, first_k_dense_replace=3)",
+        "color": "#2563eb"
+      },
+      {
+        "key": "moe",
+        "label": "MLA + 稀疏 MoE 层 (L4–61, 256+1 Top-8)",
+        "color": "#059669"
+      },
+      {
+        "key": "mtp",
+        "label": "MTP 多步投机预测头（可选挂载）",
+        "badge": "MTP",
+        "color": "#d97706"
+      }
+    ],
+    "layerGroups": [
+      {
+        "from": 1,
+        "to": 3,
+        "kind": "dense",
+        "label": "Dense Warmup (L1–3)",
+        "attn": "MLA (128Q / kv_lora_rank=512 / rope=64)",
+        "ffn": "Dense SwiGLU (intermediate=18,432)"
+      },
+      {
+        "from": 4,
+        "to": 61,
+        "kind": "moe",
+        "label": "Sparse MoE Stack (L4–61)",
+        "attn": "MLA (128Q / kv_lora_rank=512 / rope=64)",
+        "ffn": "MoE 256 路由 + 1 共享 (Top-8, dim=2,048)"
+      }
+    ],
+    "specialLayers": {
+      "61": [
+        "mtp"
+      ]
+    },
+    "dataflow": [
+      {
+        "stage": "输入分词",
+        "detail": "129K 词表 / YaRN 160K",
+        "conceptId": "concept:tokenizer-vocab"
+      },
+      {
+        "stage": "MLA 潜变量注意力",
+        "detail": "128 头 / 512+64 联合压缩",
+        "conceptId": "concept:mla"
+      },
+      {
+        "stage": "细粒度 MoE 路由",
+        "detail": "256+1 专家 / Top-8 激活",
+        "conceptId": "concept:moe"
+      },
+      {
+        "stage": "块缩放 FP8 / NVFP4",
+        "detail": "128×128 块缩放 / Blackwell FP4",
+        "conceptId": "concept:fp8"
+      },
+      {
+        "stage": "MTP 投机解码",
+        "detail": "原生多 Token 预测头加速思维链",
+        "conceptId": "concept:speculative-decoding"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "title": "公开架构规格（config.json）",
+      "items": [
+        [
+          "文本主干",
+          "61 层（前 3 层稠密 + 后 58 层 MoE）"
+        ],
+        [
+          "总参 / 激活参",
+          "671B / 37B"
+        ],
+        [
+          "隐藏维度",
+          "7,168"
+        ],
+        [
+          "注意力机制",
+          "MLA（128 头，kv_lora_rank=512，q_lora_rank=1,536）"
+        ],
+        [
+          "专家配置",
+          "256 个路由专家 + 1 个共享专家（每 token 激活 8 个）"
+        ],
+        [
+          "上下文上限",
+          "163,840 token（max_position_embeddings）"
+        ],
+        [
+          "单 Token KV 占用",
+          "约 34.3 KiB（FP8）/ 68.6 KiB（BF16）"
+        ],
+        [
+          "原生权重体积",
+          "约 638 GiB（原生 Block-wise FP8）"
+        ]
+      ]
+    }
+  ],
+  "synergies": [
+    {
+      "id": "mla",
+      "note": "全 61 层采用 MLA 潜变量压缩，是单机 8×H200/B200 承载高并发的关键"
+    },
+    {
+      "id": "moe",
+      "note": "256 细粒度专家，高并发下配合 DP Attention + EP8 吞吐最优"
+    },
+    {
+      "id": "reasoning-thinking",
+      "note": "超长思维链（CoT）使推理重心明显偏向 Decode 阶段"
+    }
+  ]
+}

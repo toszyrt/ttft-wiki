@@ -1,0 +1,70 @@
+name: Build & Deploy TTFT.WIKI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/site/package-lock.json
+      - run: pip install -r web/requirements.txt
+      - run: cd web && python3 -B -m unittest discover -s tests -t . -v
+      - run: python3 -B web/compiler/cli.py check
+      - run: python3 -B web/compiler/cli.py oss-audit --strict
+      - name: Determine VitePress base path
+        id: base
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          if [ -f data/CNAME ] || [[ "${REPO_NAME}" == *.github.io ]]; then
+            echo "path=/" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=/${REPO_NAME}/" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Test & build site
+        env:
+          VITEPRESS_BASE: ${{ steps.base.outputs.path }}
+        run: |
+          cd web/site
+          npm ci
+          npm test
+          npm run build
+          if [ -f ../../data/CNAME ]; then
+            cp ../../data/CNAME .vitepress/dist/CNAME
+          fi
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          path: web/site/.vitepress/dist
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check-and-build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

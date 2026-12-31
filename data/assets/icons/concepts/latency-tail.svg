@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <rect x="4" y="4" width="56" height="56" rx="7" fill="#f7f6f2" stroke="#c7cedd" stroke-width="1.6"/>
+  <path d="M12 46C17 46 19 18 24 18c5 0 7 24 17 26 4 1 8 2 11 2" stroke="#3a5ca0" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M40 44c4 1 8 2 12 2" stroke="#b83a3e" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="46" cy="45" r="4" fill="#b83a3e"/>
+  <text x="45" y="25" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800">P99</text>
+</svg>

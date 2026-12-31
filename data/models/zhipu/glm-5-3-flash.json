@@ -1,0 +1,188 @@
+{
+  "id": "glm-5-3-flash",
+  "provider": "zhipu",
+  "name": "GLM-5.3-Flash",
+  "aliases": [
+    "GLM-5.3"
+  ],
+  "category": "model/zhipu",
+  "order": 1,
+  "summary": "智谱 45 层多模态 MoE 模型（总参数 320B / 激活 18B），交替采用 34 层线性注意力与 11 层 DSA 稀疏注意力，原生支持 1M 位置编码与 FP8 分块量化。",
+  "pricing": {
+    "input": 0.8,
+    "cached": 0.23,
+    "output": 2.8,
+    "note": "智谱开放平台官方人民币刊例价（高性价比主力版）。"
+  },
+  "sources": [
+    {
+      "label": "官方 API 定价页",
+      "url": "https://open.bigmodel.cn/pricing"
+    },
+    {
+      "label": "官方模型文档",
+      "url": "https://docs.bigmodel.cn/cn/guide/models/vlm/glm-5.3-flash"
+    },
+    {
+      "label": "HuggingFace config.json",
+      "url": "https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/config.json"
+    }
+  ],
+  "spec": {
+    "family": "GLM",
+    "architecture": "MoE",
+    "precision": "FP8",
+    "layers": 45,
+    "context": "1M"
+  },
+  "architecture_viz": {
+    "headline": "45 层混合注意力 MoE（34 线性 + 11 DSA，前 3 层稠密 + 后 42 层 MoE）",
+    "totalParamsB": 320,
+    "activeParamsB": 18,
+    "activeNote": "每 token 激活约 18B（5.6%）",
+    "weightGiB": 306,
+    "precisionNote": "官方 FP8 128×128 分块量化",
+    "totalLayers": 45,
+    "hiddenSize": 4096,
+    "maxContext": 1048576,
+    "kvPerTokenKiB": 14,
+    "kvNote": "34 层线性注意力使用常数级递归状态，仅 11 层 DSA 消耗随序列增长的 KV Cache，极度友好于 256K+ 长上下文（估算仅供参考）",
+    "visionEncoder": {
+      "layers": 24,
+      "name": "24 层 ViT 视觉编码器",
+      "conceptId": "concept:multimodal-vit"
+    },
+    "moe": {
+      "routed": 288,
+      "shared": 1,
+      "topK": 8,
+      "conceptId": "concept:moe"
+    },
+    "layerLegend": [
+      {
+        "key": "dense",
+        "label": "前置稠密层 (L1–3)",
+        "color": "#475569"
+      },
+      {
+        "key": "lin",
+        "label": "线性注意力 + MoE (34 层)",
+        "color": "#059669"
+      },
+      {
+        "key": "dsa",
+        "label": "DSA 稀疏注意力 + MoE (11 层)",
+        "color": "#2563eb"
+      }
+    ],
+    "layerGroups": [
+      {
+        "from": 1,
+        "to": 3,
+        "kind": "dense",
+        "label": "Dense Warmup (L1–3)",
+        "attn": "线性注意力 (常数级状态)",
+        "ffn": "Dense MLP（稳定训练与激活分布）"
+      },
+      {
+        "from": 4,
+        "to": 45,
+        "pattern": [
+          "dsa",
+          "lin",
+          "lin",
+          "lin"
+        ],
+        "label": "Hybrid MoE Stack (L4–45)",
+        "attnByKind": {
+          "lin": "线性注意力 (34 层总计，O(N) 常数解码显存)",
+          "dsa": "DSA 稀疏注意力 (11 层总计，精确长距检索)"
+        },
+        "ffn": "MoE 288 路由 + 1 共享 (Top-8)"
+      }
+    ],
+    "dataflow": [
+      {
+        "stage": "多模态编码",
+        "detail": "Tokenizer + 24L ViT",
+        "conceptId": "concept:multimodal-vit"
+      },
+      {
+        "stage": "线性注意力主干",
+        "detail": "34 层常数状态更新",
+        "conceptId": "concept:linear-attention"
+      },
+      {
+        "stage": "DSA 稀疏锚点",
+        "detail": "11 层长距精确注意力",
+        "conceptId": "concept:sparse-attention"
+      },
+      {
+        "stage": "细粒度 MoE",
+        "detail": "288+1 专家 / Top-8 激活",
+        "conceptId": "concept:moe"
+      },
+      {
+        "stage": "FP8 分块计算",
+        "detail": "128×128 Block-wise FP8",
+        "conceptId": "concept:fp8"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "title": "官方模型结构",
+      "items": [
+        [
+          "总参数量 / 激活参数量",
+          "320B / 18B"
+        ],
+        [
+          "文本主干",
+          "45 层，前 3 层稠密、后 42 层 MoE"
+        ],
+        [
+          "注意力分布",
+          "34 层线性注意力，11 层 DSA"
+        ],
+        [
+          "隐藏维度",
+          "4,096"
+        ],
+        [
+          "专家配置",
+          "288 个路由专家，1 个共享专家"
+        ],
+        [
+          "每个 token 选取",
+          "8 个路由专家"
+        ],
+        [
+          "视觉编码器",
+          "24 层"
+        ],
+        [
+          "位置编码上限",
+          "1,048,576 token"
+        ],
+        [
+          "官方量化方法",
+          "FP8，128 × 128 分块"
+        ]
+      ]
+    },
+    {
+      "title": "权重与缓存特性",
+      "items": [
+        [
+          "官方权重体积",
+          "约 306 GiB，官方 FP8 128 × 128 分块"
+        ],
+        [
+          "注意力机制",
+          "线性注意力 + DSA 稀疏注意力混合"
+        ]
+      ]
+    }
+  ]
+}

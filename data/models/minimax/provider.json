@@ -1,0 +1,24 @@
+{
+  "id": "minimax",
+  "name": "MiniMax",
+  "region": "国内",
+  "summary": "MiniMax 官方开放平台，主力推进 M3 / M4 长上下文文本模型与高速版本，官方以美元计价并支持上下文缓存读取折扣。",
+  "aliases": [
+    "MiniMax"
+  ],
+  "source": "https://platform.minimaxi.com/document/Price",
+  "billing": [
+    [
+      "官方币种",
+      "美元（本页按 6.70 折算人民币）"
+    ],
+    [
+      "上下文缓存",
+      "支持缓存读取约 10%–20% 费率"
+    ],
+    [
+      "长上下文",
+      "支持 200K – 1M+ token"
+    ]
+  ]
+}

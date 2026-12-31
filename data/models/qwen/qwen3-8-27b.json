@@ -1,0 +1,152 @@
+{
+  "id": "qwen3-8-27b",
+  "provider": "qwen",
+  "name": "Qwen3.8-27B",
+  "aliases": [
+    "Qwen3.8-27B-FP8"
+  ],
+  "category": "model/qwen",
+  "order": 1,
+  "summary": "27B 稠密多模态模型（64 层），每 4 层包含 3 层线性注意力与 1 层全注意力，原生 256K 上下文与 FP8 动态激活量化。",
+  "pricing": {
+    "input": 3,
+    "cached": 0.6,
+    "output": 12,
+    "note": "阿里云百炼北京公开价，使用隐式缓存命中单价；FP8 方案按同价试算。"
+  },
+  "sources": [
+    {
+      "label": "官方 API 定价页",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen3-8-27b"
+    }
+  ],
+  "spec": {
+    "family": "Qwen",
+    "architecture": "稠密",
+    "precision": "FP8",
+    "layers": 64,
+    "context": "256K"
+  },
+  "architecture_viz": {
+    "headline": "64 层 27B 混合注意力稠密架构（16 × [3 线性注意力 + 1 全注意力]）",
+    "totalParamsB": 27,
+    "activeParamsB": 27,
+    "activeNote": "100% 稠密激活（27B）",
+    "weightGiB": 29,
+    "precisionNote": "原生 FP8 动态激活量化",
+    "totalLayers": 64,
+    "hiddenSize": 5120,
+    "maxContext": 262144,
+    "kvPerTokenKiB": 32,
+    "kvNote": "48 层线性注意力不产生随长度膨胀的 KV Cache，仅 16 层全注意力采用 GQA (24Q/4KV, head_dim=256)，单 token KV 仅相当于 16 层常规模型（FP8 KV 估算）",
+    "layerLegend": [
+      {
+        "key": "lin",
+        "label": "线性注意力层 (48 层, 每 4 层占 3 层)",
+        "color": "#059669"
+      },
+      {
+        "key": "full",
+        "label": "全注意力 GQA 层 (16 层, 每 4 层占 1 层)",
+        "color": "#2563eb"
+      }
+    ],
+    "layerGroups": [
+      {
+        "from": 1,
+        "to": 64,
+        "pattern": [
+          "lin",
+          "lin",
+          "lin",
+          "full"
+        ],
+        "label": "16 × Hybrid Block",
+        "attnByKind": {
+          "lin": "线性注意力（Mamba Radix Cache 状态复用）",
+          "full": "全注意力 GQA (24Q / 4KV, d_head=256)"
+        },
+        "ffn": "Dense SwiGLU MLP (d_ff = 17,408)"
+      }
+    ],
+    "dataflow": [
+      {
+        "stage": "超大词表嵌入",
+        "detail": "Vocab 248,320 / d=5,120",
+        "conceptId": "concept:tokenizer-vocab"
+      },
+      {
+        "stage": "3× 线性注意力",
+        "detail": "48 层 O(N) 递推状态",
+        "conceptId": "concept:linear-attention"
+      },
+      {
+        "stage": "1× 全注意力 GQA",
+        "detail": "16 层 24Q / 4KV / d=256",
+        "conceptId": "concept:gqa-mqa"
+      },
+      {
+        "stage": "稠密前馈 MLP",
+        "detail": "d_ff = 17,408 全激活",
+        "conceptId": "concept:gemm"
+      },
+      {
+        "stage": "FP8 动态量化",
+        "detail": "约 29 GiB 单卡可装下",
+        "conceptId": "concept:fp8"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "title": "模型结构",
+      "items": [
+        [
+          "文本主干",
+          "64 层，27B 参数"
+        ],
+        [
+          "注意力分布",
+          "48 层线性注意力，16 层全注意力"
+        ],
+        [
+          "隐藏维度",
+          "5,120"
+        ],
+        [
+          "前馈中间维度",
+          "17,408"
+        ],
+        [
+          "注意力头 / KV 头",
+          "24 / 4"
+        ],
+        [
+          "单头维度",
+          "256"
+        ],
+        [
+          "词表大小",
+          "248,320"
+        ]
+      ]
+    },
+    {
+      "title": "权重与缓存特性",
+      "items": [
+        [
+          "上下文上限",
+          "262,144 token"
+        ],
+        [
+          "权重精度",
+          "原生 FP8，动态激活量化"
+        ],
+        [
+          "权重体积",
+          "约 29 GiB"
+        ]
+      ]
+    }
+  ]
+}

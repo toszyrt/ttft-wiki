@@ -1,0 +1,206 @@
+{
+  "id": "deepseek-v4-1-flash",
+  "provider": "deepseek",
+  "name": "DeepSeek-V4.1-Flash",
+  "aliases": [
+    "DeepSeek V4.1 Flash"
+  ],
+  "category": "model/deepseek",
+  "order": 1,
+  "summary": "40 层因果编码器–解码器 MoE 多模态模型（主干 552B），结合 DSA 稀疏注意力、滑动窗口与 Engram 条件记忆，原生支持 1M 上下文与 FP8 / MXFP4 低精度推理。",
+  "pricing": {
+    "input": 2,
+    "cached": 0.04,
+    "output": 8,
+    "note": "官方人民币高峰价（工作日 9-12 / 14-18 时）；闲时及节假日全天半价。",
+    "offpeak": 0.5
+  },
+  "sources": [
+    {
+      "label": "官方 API 定价页",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+    }
+  ],
+  "spec": {
+    "family": "DeepSeek",
+    "architecture": "MoE",
+    "precision": "FP8 / FP4",
+    "layers": 40,
+    "context": "1M"
+  },
+  "architecture_viz": {
+    "headline": "40 层因果编码器–解码器 MoE + DSA / 滑动窗口 + Engram 条件记忆",
+    "totalParamsB": 552,
+    "activeParamsB": 16,
+    "activeNote": "Decode 约 16B / Prefill 稀疏激活",
+    "weightGiB": 475.24,
+    "precisionNote": "稠密 MXFP8 / 专家 MXFP4",
+    "totalLayers": 40,
+    "hiddenSize": 5120,
+    "maxContext": 1048576,
+    "kvPerTokenKiB": 20,
+    "kvNote": "采用 4 层 KV 压缩源层（L2 / L8 / L14 / L20）+ 64Q/1KV 压缩头，大幅压低 256K–1M 长上下文显存占用（估算仅供参考）",
+    "visionEncoder": {
+      "layers": 32,
+      "name": "32 层 ViT 视觉编码器",
+      "conceptId": "concept:multimodal-vit"
+    },
+    "moe": {
+      "routed": 384,
+      "shared": 1,
+      "topK": 6,
+      "conceptId": "concept:moe"
+    },
+    "layerLegend": [
+      {
+        "key": "enc",
+        "label": "Encoder MoE 层 (L1–20)",
+        "color": "#2563eb"
+      },
+      {
+        "key": "dec",
+        "label": "Decoder MoE 层 (L21–40)",
+        "color": "#059669"
+      },
+      {
+        "key": "kv",
+        "label": "KV 压缩源层 (L2/8/14/20)",
+        "badge": "KV",
+        "color": "#d97706"
+      },
+      {
+        "key": "engram",
+        "label": "Engram 条件记忆 (L1/14)",
+        "badge": "EG",
+        "color": "#7c3aed"
+      }
+    ],
+    "layerGroups": [
+      {
+        "from": 1,
+        "to": 20,
+        "kind": "enc",
+        "label": "Encoder Stack",
+        "attn": "DSA 稀疏注意力 + 滑动窗口 (64Q / 1KV)",
+        "ffn": "MoE 384 路由 + 1 共享 (Top-6)"
+      },
+      {
+        "from": 21,
+        "to": 40,
+        "kind": "dec",
+        "label": "Decoder Stack",
+        "attn": "跨层 KV 复用 + DSA 稀疏注意力",
+        "ffn": "MoE 384 路由 + 1 共享 (Top-6)"
+      }
+    ],
+    "specialLayers": {
+      "1": [
+        "engram"
+      ],
+      "2": [
+        "kv"
+      ],
+      "8": [
+        "kv"
+      ],
+      "14": [
+        "kv",
+        "engram"
+      ],
+      "20": [
+        "kv"
+      ]
+    },
+    "dataflow": [
+      {
+        "stage": "多模态输入",
+        "detail": "Tokenizer + 32L ViT",
+        "conceptId": "concept:multimodal-vit"
+      },
+      {
+        "stage": "DSA 稀疏注意力",
+        "detail": "64Q / 1KV / 4 层 KV 源",
+        "conceptId": "concept:sparse-attention"
+      },
+      {
+        "stage": "Engram 记忆查表",
+        "detail": "L1 / L14 O(1) 条件记忆",
+        "conceptId": "concept:engram-memory"
+      },
+      {
+        "stage": "稀疏 MoE 路由",
+        "detail": "384+1 专家 / Top-6 激活",
+        "conceptId": "concept:moe"
+      },
+      {
+        "stage": "混合低精度算子",
+        "detail": "MXFP8 稠密 / MXFP4 专家",
+        "conceptId": "concept:fp4"
+      }
+    ]
+  },
+  "groups": [
+    {
+      "title": "模型结构",
+      "items": [
+        [
+          "文本主干",
+          "40 层，编码与解码各 20 层"
+        ],
+        [
+          "主干参数量",
+          "552B"
+        ],
+        [
+          "隐藏维度",
+          "5,120"
+        ],
+        [
+          "注意力头 / KV 头",
+          "64 / 1"
+        ],
+        [
+          "专家配置",
+          "384 个路由专家，1 个共享专家"
+        ],
+        [
+          "每个 token 选取",
+          "6 个路由专家"
+        ],
+        [
+          "视觉编码器",
+          "32 层 ViT"
+        ]
+      ]
+    },
+    {
+      "title": "权重与缓存特性",
+      "items": [
+        [
+          "上下文上限",
+          "1,048,576 token"
+        ],
+        [
+          "权重精度",
+          "稠密部分 MXFP8，专家 MXFP4"
+        ],
+        [
+          "权重总量",
+          "475.24 GiB"
+        ],
+        [
+          "KV 压缩源层",
+          "层 ID 2、8、14、20"
+        ],
+        [
+          "Engram 条件记忆",
+          "层 ID 1、14"
+        ],
+        [
+          "思考模式",
+          "支持 Thinking"
+        ]
+      ]
+    }
+  ]
+}

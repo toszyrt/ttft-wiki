@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Precision SXM silver-slate micro-leads -->
+  <g fill="#7c90b0" opacity="0.85">
+    <rect x="14" y="4.5" width="3.5" height="4" rx="0.6"/>
+    <rect x="22" y="4.5" width="3.5" height="4" rx="0.6"/>
+    <rect x="30" y="4.5" width="3.5" height="4" rx="0.6"/>
+    <rect x="38" y="4.5" width="3.5" height="4" rx="0.6"/>
+    <rect x="46" y="4.5" width="3.5" height="4" rx="0.6"/>
+    <rect x="14" y="55.5" width="3.5" height="4" rx="0.6"/>
+    <rect x="22" y="55.5" width="3.5" height="4" rx="0.6"/>
+    <rect x="30" y="55.5" width="3.5" height="4" rx="0.6"/>
+    <rect x="38" y="55.5" width="3.5" height="4" rx="0.6"/>
+    <rect x="46" y="55.5" width="3.5" height="4" rx="0.6"/>
+  </g>
+  <!-- Precision Silicon Lithography Substrate -->
+  <rect x="7" y="9" width="50" height="45" rx="5" fill="#162947" stroke="#38598a" stroke-width="1.6"/>
+  <rect x="10" y="11.5" width="44" height="40" rx="2.5" fill="none" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1"/>
+  <!-- Pin-1 Orientation Triangle -->
+  <polygon points="10.5,51 16,51 10.5,45.5" fill="#2e7bb8" opacity="0.9"/>
+  <!-- Reticle Die Index -->
+  <rect x="13" y="13.5" width="38" height="4" rx="1" fill="#2e7bb8"/>
+  <!-- Laser-Etched Silkscreen -->
+  <text x="32" y="34" text-anchor="middle" fill="#f7f8fb" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="13.5" font-weight="800" letter-spacing="-0.3">H20</text>
+  <text x="32" y="46.5" text-anchor="middle" fill="#8ec7f0" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, monospace" font-size="9.2" font-weight="700">96G</text>
+</svg>

@@ -1,0 +1,29 @@
+{
+  "id": "sla-10s-50ms",
+  "name": "联合 SLA 阶梯验收（TTFT ≤ 10s & TPOT ≤ 50ms）",
+  "aliases": [
+    "联合 SLA 阶梯验收"
+  ],
+  "summary": "在固定上下文长度与前缀缓存条件下逐档递增并发，要求同时满足 TTFT ≤ 10 s、TPOT ≤ 50 ms（达标率 ≥ 90%）以确定最大合规吞吐档位。",
+  "items": [
+    [
+      "首字延迟门槛",
+      "TTFT ≤ 10 s（或 P95 ≤ 12 s，按各方案备注口径）"
+    ],
+    [
+      "生成延迟门槛",
+      "TPOT ≤ 50 ms（每输出 token 不超过 50 ms，约 20 tok/s/user）"
+    ],
+    [
+      "通过标准",
+      "联合达标率 ≥ 90% 且零服务端错误 / 重启"
+    ],
+    [
+      "适用场景",
+      "固定长度冷/热启并发爬坡、自动调优合规上限筛选"
+    ]
+  ],
+  "source": "https://github.com/ai-dynamo/aiperf",
+  "category": "plan/standards",
+  "order": 4
+}

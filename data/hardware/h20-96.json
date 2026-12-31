@@ -1,0 +1,125 @@
+{
+  "id": "h20-96",
+  "name": "H20",
+  "aliases": [
+    "H20 96G",
+    "H20 96 GB"
+  ],
+  "category": "hardware/datacenter",
+  "order": 2,
+  "gpu": "H20",
+  "count": 8,
+  "memory": "96 GB",
+  "summary": "单机可按模型规模分配 2 卡或 8 卡，跨机部署需另行核对 RDMA 环境。",
+  "source": "https://www.nvidia.com/en-us/data-center/technologies/hopper-architecture/",
+  "groups": [
+    {
+      "title": "基础规格",
+      "items": [
+        [
+          "GPU 架构",
+          "Hopper (SM90)"
+        ],
+        [
+          "单卡显存",
+          "96 GB HBM3"
+        ],
+        [
+          "单卡显存带宽（理论峰值）",
+          "4.0 TB/s"
+        ],
+        [
+          "整机显存",
+          "768 GB"
+        ],
+        [
+          "单卡 TDP",
+          "500 W"
+        ]
+      ]
+    },
+    {
+      "title": "单卡算力（参考 GEMM 吞吐）",
+      "items": [
+        [
+          "FP16 (16384³)",
+          "140.55 TFLOPS"
+        ],
+        [
+          "BF16 (16384³)",
+          "140.70 TFLOPS"
+        ],
+        [
+          "FP8 (16384³)",
+          "283.84 TFLOPS"
+        ],
+        [
+          "INT8 (16384³)",
+          "78.92 TOPS"
+        ],
+        [
+          "TF32 (16384³)",
+          "71.62 TFLOPS"
+        ],
+        [
+          "FP32 (16384³)",
+          "32.70 TFLOPS"
+        ]
+      ]
+    },
+    {
+      "title": "单卡带宽（参考实测）",
+      "items": [
+        [
+          "显存 Triad (1024 MB)",
+          "3.69 TB/s"
+        ],
+        [
+          "显存 Copy (1024 MB)",
+          "3.32 TB/s"
+        ],
+        [
+          "H2D（512 MB 锁页内存）",
+          "50.64 GB/s"
+        ],
+        [
+          "D2H（512 MB 锁页内存）",
+          "52.10 GB/s"
+        ]
+      ]
+    },
+    {
+      "title": "互连与通信",
+      "items": [
+        [
+          "卡间互连",
+          "18 × NVLink"
+        ],
+        [
+          "单向 P2P 参考带宽",
+          "382.8 GB/s"
+        ],
+        [
+          "8 卡 AllReduce（1 GB 总线带宽）",
+          "460.69 GB/s"
+        ]
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "id": "hopper",
+      "note": "Hopper (SM90) 高带宽内存特化卡型"
+    }
+  ],
+  "synergies": [
+    {
+      "id": "fp8",
+      "note": "配合 FP8 量化在中等算力下打满显存带宽"
+    },
+    {
+      "id": "nvlink",
+      "note": "整机 NVLink 支持 8 卡 TP/EP 稳定扩展"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "minimax-m4",
+  "provider": "minimax",
+  "name": "MiniMax-M4",
+  "aliases": [],
+  "category": "model/minimax",
+  "order": 2,
+  "summary": "官方旗舰价 $0.80 / $3.10（按 1 USD = 6.70 CNY 折算，缓存按 10% 估算）。",
+  "pricing": {
+    "input": 5.36,
+    "cached": 0.54,
+    "output": 20.77,
+    "note": "官方旗舰价 $0.80 / $3.10（按 1 USD = 6.70 CNY 折算，缓存按 10% 估算）。"
+  },
+  "sources": [
+    {
+      "label": "官方 API 定价页",
+      "url": "https://platform.minimaxi.com/document/Price"
+    }
+  ]
+}

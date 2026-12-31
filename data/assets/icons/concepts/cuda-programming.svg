@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <rect x="4" y="4" width="56" height="56" rx="7" fill="#f7f6f2" stroke="#c7cedd" stroke-width="1.6"/>
+  <text x="32" y="29" text-anchor="middle" fill="#a3e635" font-family="ui-monospace, monospace" font-size="13.5" font-weight="800">CUDA</text>
+  <text x="32" y="45" text-anchor="middle" fill="#697896" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700">&lt;&lt;&lt;&gt;&gt;&gt;</text>
+</svg>

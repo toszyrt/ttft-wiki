@@ -1,0 +1,90 @@
+# 首页门户配置（单一数据源；所有 entryId 由编译器校验引用完整性）
+repoUrl: https://github.com/toszyrt/ttft-wiki
+repoBranch: main
+
+quickNav:
+  - { label: 开源模型, href: /models/ }
+  - { label: GPU 机型, href: /hardware/ }
+  - { label: 最佳实践, href: /plans/ }
+  - { label: 专题指南, href: /wiki/ }
+  - { label: 词条百科, href: /concepts/ }
+  - { label: 分类树, href: /categories/ }
+
+featured:
+  - tag: 3D 架构透视
+    entryId: model:deepseek/deepseek-v4-1-flash
+    desc: 40 层 Enc/Dec MoE，Engram 与 KV 压缩源层交互式 3D 结构浏览
+    tone: violet
+  - tag: 旗舰硅片规格
+    entryId: hardware:b300
+    desc: Blackwell Ultra (SM103) 原生 FP4 算力、HBM3e 与 NVLink 5 规格基线
+    tone: blue
+  - tag: 混合注意力架构
+    entryId: model:zhipu/glm-5-3-flash
+    desc: 34 层线性注意力 + 11 层 DSA 混合 MoE，320B/18B 与 1M 上下文 3D 透视
+    tone: emerald
+  - tag: 性能剖析基石
+    entryId: concept:roofline-model
+    desc: 用算术强度一眼判断 Prefill 计算瓶颈与 Decode 显存带宽瓶颈
+    tone: amber
+
+navRows:
+  - label: 硬件与互联
+    href: /categories/concept/hardware-interconnect/
+    links:
+      - { title: GPU 机型, href: /hardware/ }
+      - concept:gpu-architecture
+      - concept:blackwell
+      - concept:hopper
+      - concept:ampere
+      - concept:cuda-programming
+      - concept:tensor-core
+      - concept:hbm
+      - concept:nvlink
+      - concept:rdma
+  - label: 模型与量化
+    href: /categories/concept/model-architecture/
+    links:
+      - { title: 开源模型, href: /models/ }
+      - concept:transformer-arch
+      - concept:moe
+      - concept:context-window
+      - concept:mla
+      - concept:gqa-mqa
+      - concept:flash-attention
+      - concept:precision-quantization
+      - concept:bf16-fp16
+      - concept:fp8
+      - concept:fp4
+      - concept:speculative-decoding
+  - label: 引擎与调度
+    href: /categories/concept/serving-scheduling/
+    links:
+      - concept:inference-engine
+      - concept:sglang
+      - concept:vllm
+      - concept:prefill-decode-phases
+      - concept:pd
+      - concept:parallelism
+      - concept:inference-router
+      - concept:paged-attention
+      - concept:continuous-batching
+      - concept:triton
+  - label: 缓存与评测
+    href: /categories/concept/cache-perf/
+    links:
+      - concept:kv-cache
+      - concept:prefix-caching
+      - concept:hicache
+      - concept:mooncake
+      - concept:roofline-model
+      - concept:ttft-tpot
+      - concept:cost-roi
+      - concept:dataset
+      - dataset:inferencex-8k1k
+
+baseline:
+  - { label: 公开基准数据集, entryId: dataset:inferencex-8k1k }
+  - { label: 交互验收协议, entryId: protocol:inferencex-50tps, value: InferenceX 50 tok/s/user }
+  - { label: 开源压测框架, entryId: harness:inferencex }
+  - { label: 参考推理引擎, entryId: concept:sglang }

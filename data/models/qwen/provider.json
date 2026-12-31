@@ -1,0 +1,27 @@
+{
+  "id": "qwen",
+  "name": "通义千问 (Qwen)",
+  "region": "国内",
+  "summary": "阿里云百炼（DashScope）通义千问官方模型服务，覆盖 Qwen4-Max 旗舰、Plus 均衡与 27B/Flash 轻量全谱系，支持隐式缓存与 Batch 5 折。",
+  "aliases": [
+    "阿里云百炼",
+    "通义千问",
+    "DashScope"
+  ],
+  "source": "https://help.aliyun.com/zh/model-studio/models",
+  "billing": [
+    [
+      "计价币种",
+      "人民币"
+    ],
+    [
+      "上下文缓存",
+      "隐式/显式缓存读取低至 5%–20%"
+    ],
+    [
+      "异步批处理",
+      "Batch API 统一 5 折"
+    ]
+  ],
+  "default_model": "qwen3-8-27b"
+}

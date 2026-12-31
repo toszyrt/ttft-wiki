@@ -1,0 +1,25 @@
+{
+  "id": "deepseek",
+  "name": "DeepSeek",
+  "region": "国内",
+  "summary": "深度求索（DeepSeek）官方 API 平台，以极低上下文缓存命中价与工作时间外全时段半价著称，主打 MoE 架构高性价比推理。",
+  "aliases": [
+    "深度求索"
+  ],
+  "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+  "billing": [
+    [
+      "计价币种",
+      "人民币"
+    ],
+    [
+      "上下文缓存",
+      "自动命中，低至未命中价 ~1/50"
+    ],
+    [
+      "分时优惠",
+      "非工作日高峰及节假日全天 5 折"
+    ]
+  ],
+  "default_model": "deepseek-v4-1-flash"
+}

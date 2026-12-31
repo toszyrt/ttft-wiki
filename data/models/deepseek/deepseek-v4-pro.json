@@ -1,0 +1,22 @@
+{
+  "id": "deepseek-v4-pro",
+  "provider": "deepseek",
+  "name": "DeepSeek-V4-Pro",
+  "aliases": [],
+  "category": "model/deepseek",
+  "order": 2,
+  "summary": "旗舰模型官方人民币高峰价；闲时及节假日全天半价。",
+  "pricing": {
+    "input": 9,
+    "cached": 0.3,
+    "output": 27,
+    "note": "旗舰模型官方人民币高峰价；闲时及节假日全天半价。",
+    "offpeak": 0.5
+  },
+  "sources": [
+    {
+      "label": "官方 API 定价页",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/"
+    }
+  ]
+}

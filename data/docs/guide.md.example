@@ -1,0 +1,21 @@
+---
+status: Verified
+author: your-github-handle
+pinned: false
+---
+
+# <专题研究或评测复盘标题>
+
+一句话纯文本摘要（勿包含原始 `$...$` LaTeX，便于首页卡片与搜索结果清晰展示）。
+
+## 背景与问题定义
+
+说明所研究的推理瓶颈、硬件/引擎版本基线以及公开可复现前提。
+
+## 原理分析与关键发现
+
+结合源码机制、Profiling 证据或公开基准数据拆解结论（支持 Mermaid 图表与 LaTeX 公式）。
+
+## 工程建议与参考资料
+
+- [Official Docs / Paper / GitHub Repository](https://example.org)

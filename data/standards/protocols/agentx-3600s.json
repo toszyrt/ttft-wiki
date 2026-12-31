@@ -1,0 +1,38 @@
+{
+  "id": "agentx-3600s",
+  "name": "AgentX 官方 3600s 全程（上线验收）",
+  "summary": "使用 AgentX 官方压测脚本（AIPerf）跑满 3600s 默认正式全段，直接采信官方导出 JSON 指标，用于上线性能验收与正式回本测算。",
+  "items": [
+    [
+      "压测工具",
+      "AgentX Harness 官方脚本（AIPerf）"
+    ],
+    [
+      "数据集",
+      "AgentX 256K（seed 42）"
+    ],
+    [
+      "正式时长",
+      "3600 s（AgentX 官方默认正式时长）"
+    ],
+    [
+      "统计窗口",
+      "正式压测全段（预热单独算，不做人为切片）"
+    ],
+    [
+      "官方输出源",
+      "profile_export_aiperf.json（要求 submission_valid = true）"
+    ],
+    [
+      "核心指标",
+      "输入 TPS / 缓存命中率 / 输出 TPS / TTFT P95/P99 / TPOT P95/P99"
+    ],
+    [
+      "适用场景",
+      "上线前长稳性能验收、SLA 判定与正式成本 / 回本测算"
+    ]
+  ],
+  "source": "https://github.com/SemiAnalysisAI/agentx-harness/blob/master/docs/metrics-reference.md",
+  "category": "plan/standards",
+  "order": 1
+}

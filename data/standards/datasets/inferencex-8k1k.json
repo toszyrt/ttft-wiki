@@ -1,0 +1,27 @@
+{
+  "id": "inferencex-8k1k",
+  "name": "InferenceX 8K/1K",
+  "aliases": ["InferenceMAX 8K/1K", "8k/1k 单轮评测"],
+  "summary": "SemiAnalysis InferenceX（原 InferenceMAX，Apache-2.0）公开单轮推理压测负载（8K 输入 / 1K 输出），用于跨引擎与跨代 GPU（H200 / B200）横向绘制单卡吞吐与单用户速度帕累托前沿。",
+  "items": [
+    [
+      "定位",
+      "开源社区跨硬件 / 跨引擎帕累托前沿标准负载"
+    ],
+    [
+      "输入 / 输出长度",
+      "8,192 input tokens / 1,024 output tokens（单轮）"
+    ],
+    [
+      "核心坐标",
+      "X 轴：单用户速度（tok/s/user），Y 轴：单卡吞吐（tok/s/GPU）"
+    ],
+    [
+      "开源协议",
+      "Apache-2.0（SemiAnalysisAI/InferenceX）"
+    ]
+  ],
+  "source": "https://github.com/SemiAnalysisAI/InferenceX",
+  "category": "plan/standards",
+  "order": 2
+}

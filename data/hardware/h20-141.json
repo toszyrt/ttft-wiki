@@ -1,0 +1,132 @@
+{
+  "id": "h20-141",
+  "name": "H20-3e",
+  "aliases": [
+    "H20 141G",
+    "H20 141 GB",
+    "H20-3e 141G"
+  ],
+  "category": "hardware/datacenter",
+  "order": 3,
+  "gpu": "H20-3e",
+  "count": 8,
+  "memory": "141 GB",
+  "summary": "单卡配备 141 GB HBM3e，适合需要为长上下文预留更多 KV 缓存的单机部署。",
+  "source": "https://www.nvidia.com/en-us/data-center/technologies/hopper-architecture/",
+  "groups": [
+    {
+      "title": "基础规格",
+      "items": [
+        [
+          "GPU 架构",
+          "Hopper (SM90)"
+        ],
+        [
+          "单卡显存",
+          "141 GB HBM3e"
+        ],
+        [
+          "单卡显存带宽（理论峰值）",
+          "4.8 TB/s"
+        ],
+        [
+          "整机显存",
+          "1,128 GB"
+        ],
+        [
+          "单卡 TDP",
+          "500 W"
+        ]
+      ]
+    },
+    {
+      "title": "单卡算力（参考 GEMM 吞吐）",
+      "items": [
+        [
+          "FP16 (16384³)",
+          "140.46 TFLOPS"
+        ],
+        [
+          "BF16 (16384³)",
+          "140.62 TFLOPS"
+        ],
+        [
+          "FP8 (16384³)",
+          "283.99 TFLOPS"
+        ],
+        [
+          "INT8 (16384³)",
+          "78.90 TOPS"
+        ],
+        [
+          "TF32 (16384³)",
+          "71.68 TFLOPS"
+        ],
+        [
+          "FP32 (16384³)",
+          "32.50 TFLOPS"
+        ]
+      ]
+    },
+    {
+      "title": "单卡带宽（参考实测）",
+      "items": [
+        [
+          "显存 Triad (1024 MB)",
+          "4.36 TB/s"
+        ],
+        [
+          "显存 Copy (1024 MB)",
+          "3.82 TB/s"
+        ],
+        [
+          "H2D（512 MB 锁页内存）",
+          "42.37 GB/s"
+        ],
+        [
+          "D2H（512 MB 锁页内存）",
+          "48.82 GB/s"
+        ]
+      ]
+    },
+    {
+      "title": "互连与通信",
+      "items": [
+        [
+          "卡间互连",
+          "18 × NVLink"
+        ],
+        [
+          "单向 P2P 参考带宽",
+          "383.7 GB/s"
+        ],
+        [
+          "8 卡 AllReduce（1 GB 总线带宽）",
+          "467.59 GB/s"
+        ]
+      ]
+    }
+  ],
+  "requires": [
+    {
+      "id": "hopper",
+      "note": "Hopper (SM90) 架构，具备 HBM3e 141 GB 大显存"
+    }
+  ],
+  "synergies": [
+    {
+      "id": "fp8",
+      "note": "原生 FP8 + 高 HBM 带宽适合大并发 Decode 负载"
+    },
+    {
+      "id": "kv-cache",
+      "note": "整机 1,128 GB 显存可承载超长上下文 KV 池"
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "hardware:h20-96",
+      "note": "96 GB 版本，更低硬件投入门槛"
+    }
+  ]
+}

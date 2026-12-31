@@ -1,0 +1,31 @@
+{
+  "id": "aiperf-013",
+  "name": "NVIDIA AIPerf (0.13.0)",
+  "version": "0.13.0",
+  "aliases": [
+    "AIPerf 0.13",
+    "AIPerf"
+  ],
+  "summary": "NVIDIA 开源大模型推理压测框架（0.13.0 基线），支持合成共享前缀池、真实 Trace 回放、流式 ITL/TTFT 分位采集及自动化并发扫频压测。",
+  "items": [
+    [
+      "工具名称",
+      "ai-dynamo / aiperf"
+    ],
+    [
+      "基线版本",
+      "0.13.0"
+    ],
+    [
+      "关键能力",
+      "合成前缀池（prompt-prefix-pool-size）、流式 Chat 计时、JSON 导出"
+    ],
+    [
+      "典型搭配",
+      "固定长度前缀阶梯、SLA 约束下的自适应并发探测"
+    ]
+  ],
+  "source": "https://github.com/ai-dynamo/aiperf",
+  "category": "plan/standards",
+  "order": 4
+}

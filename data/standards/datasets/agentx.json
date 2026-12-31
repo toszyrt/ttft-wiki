@@ -1,0 +1,37 @@
+{
+  "id": "agentx",
+  "name": "AgentX 256K",
+  "summary": "SemiAnalysis 官方多轮 Agent 会话回放数据集（cc-traces-weka-062126-256k），覆盖 256K 长上下文、高前缀复用与真实突发流量，广泛用于评估多轮长上下文与高前缀复用场景的开源压测基准。",
+  "items": [
+    [
+      "定位",
+      "开源多轮长上下文 Agent 压测基准"
+    ],
+    [
+      "类型",
+      "多轮 Agent 真实轨迹回放"
+    ],
+    [
+      "上下文",
+      "最长 256K token"
+    ],
+    [
+      "样本规模",
+      "393 条完整多轮轨迹"
+    ],
+    [
+      "数据标识",
+      "CC-Traces-Weka 062126（seed 42）"
+    ],
+    [
+      "参考修订",
+      "8fecd2fc56694469f758f0afbbb6335ad3043740"
+    ],
+    [
+      "适用范围",
+      "单机/双机 PD 分离、混部、HiCache / Mooncake L3 与长稳验收统一基准"
+    ]
+  ],
+  "source": "https://huggingface.co/datasets/semianalysisai/cc-traces-weka-062126-256k/tree/8fecd2fc56694469f758f0afbbb6335ad3043740",
+  "category": "plan/standards"
+}

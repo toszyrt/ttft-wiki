@@ -1,0 +1,26 @@
+{
+  "id": "moonshot",
+  "name": "月之暗面 (Kimi)",
+  "region": "国内",
+  "summary": "月之暗面（Moonshot AI）官方开放平台，提供 Kimi K2/K3 系列长上下文与高性价比 Flash 模型，内置自动上下文缓存。",
+  "aliases": [
+    "月之暗面",
+    "Moonshot",
+    "Kimi"
+  ],
+  "source": "https://platform.moonshot.cn/docs/pricing/chat",
+  "billing": [
+    [
+      "计价币种",
+      "人民币"
+    ],
+    [
+      "上下文缓存",
+      "自动上下文缓存，Flash 命中低至 ¥0.04"
+    ],
+    [
+      "上下文上限",
+      "256K – 1M token"
+    ]
+  ]
+}
